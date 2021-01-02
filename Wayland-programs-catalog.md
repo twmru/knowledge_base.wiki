@@ -2,7 +2,7 @@
 
 ## Window managers
 
-| X11       | Sway      |
-|:----------|----------:|
-| Sway      | i3        |
-| BSPWM     | river     |
+| X         | Wayland      |
+|:----------|-------------:|
+| i3        | sway         |
+| bspwm     | river        |
