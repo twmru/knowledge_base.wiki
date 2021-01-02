@@ -1,0 +1,41 @@
+# Wayland vs X11
+
+This article aims to be a description of prons and cons of Wayland and X11 protocols from _tiling window manager user perspective_.
+This article won't show any deep technical details (or at least won't try to) about both protocol sets, but it will try give you
+some information about how to use them, how to overcome common difficulties and which one to chose for yourself
+
+## Beforer you start
+
+### What are Wayland and X11?
+
+They are both protocols for app-to-display server communication. In other words wayland and x11 are some standarts which describe the way how some graphical application can draw itself on screen, access keyboard or mouse, capture screen _etc_. You can refer to [this](https://en.wikipedia.org/wiki/Display_server) or [this](https://unix.stackexchange.com/questions/345344/difference-between-xorg-and-gnome-kde-xfce) article for more information
+
+### Why do I care?
+
+Actually, __you shouldn't care__ about it unless you experience any issues with you current graphical setup or you want to have some breif information about how this works internally. 
+
+## Description
+
+### X
+
+[X](https://en.wikipedia.org/wiki/X_Window_System) is a set of protocols initially released in 1984 and it's latest version is 11, therefore we usually refer to X as X11. Latest version of this protocol was defined about 8 years ago. The most popular implementation of X11-compatible display-server is [Xorg](https://en.wikipedia.org/wiki/X.Org_Server).
+
+X has a huge ecosystem and has a lot of different window managers, GUI toolkits and various applications built on top of it. X has a lot of documentation (though some of it may be outdated), answers to various answers of forums and is shipped by default in many GNU/Linux distributions.
+
+### Wayland
+
+[Wayland](https://wayland.freedesktop.org/) is a set of protocols initially release in 2008 and it was intended to be a simpler replacement for X. It has various versions of protocols (for example [sway](https://github.com/swaywm/sway) and `GNOME` have different sceen capture protocols) and various implementations of display servers. Wayland is undergoing active development phase but it's already ready to use
+
+## Comparsion
+
+This part describes differencies that these protocols (and their server implementaions) have in a free maner.
+
+### Compatability
+
+While almost every GUI toolkit is compatible with X, X users shouldn'y worry about compatability, but it's worth to notice that X has no builtin Wayland-compatability layer. Hower you can run wayland-only apps in X running [Weston](https://unix.stackexchange.com/questions/482129/can-i-run-wayland-application-in-x) as an X client
+
+Wayland has a compatability layer for X-only applications called Xwayland, which [claims to work faster](https://wayland.freedesktop.org/faq.html#heading_toc_j_7) than running apps natively under Xorg
+
+### Efficency
+
+TODO
