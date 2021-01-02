@@ -4,7 +4,7 @@ This article aims to be a description of prons and cons of Wayland and X11 proto
 This article won't show any deep technical details (or at least won't try to) about both protocol sets, but it will try give you
 some information about how to use them, how to overcome common difficulties and which one to chose for yourself
 
-## Beforer you start
+## Before you start
 
 ### What are Wayland and X11?
 
@@ -30,12 +30,34 @@ X has a huge ecosystem and has a lot of different window managers, GUI toolkits 
 
 This part describes differencies that these protocols (and their server implementaions) have in a free maner.
 
-### Compatability
+### Wayland-X Compatability
 
 While almost every GUI toolkit is compatible with X, X users shouldn'y worry about compatability, but it's worth to notice that X has no builtin Wayland-compatability layer. Hower you can run wayland-only apps in X running [Weston](https://unix.stackexchange.com/questions/482129/can-i-run-wayland-application-in-x) as an X client
 
 Wayland has a compatability layer for X-only applications called Xwayland, which [claims to work faster](https://wayland.freedesktop.org/faq.html#heading_toc_j_7) than running apps natively under Xorg
 
+### GUI Toolkits compatability
+
+| GUI Toolkit       | Wayland             | X         |
+|:------------------|---------------------|-----------|
+| Chromium/Electron | ozone/dev           | Supported |
+| Clutter           | Supported           | Supported |
+| EFL               | Supported           | Supported |
+| GLEW              | Supported           | Supported |
+| GLFW              | Supported           | Supported |
+| GTK 2             | Xwayland            | Supported |
+| GTK 3             | Supported           | Supported |
+| Qt                | Supported           | Supported |
+| SDL 2             | Supported           | Supported |
+| tcl/tk            | Supported via SDL 2 | Supported |
+| winit             | Supported           | Supported |
+
 ### Efficency
 
-TODO
+In Linux AMD64, graphics rendering stays [almost equal](https://www.phoronix.com/scan.php?page=article&item=firefox-75-wayland&num=1) for every browser and app, while idle power consumption in Wayland is [slightly lower](https://www.phoronix.com/scan.php?page=article&item=gnome-326-x11way&num=1).
+
+### Font rendering
+
+Font rendering is known to work better in wayland, but some compositors (`sway` for example) don't support rendering of bitmap fonts. This means that window decorations and swaybar can't have bitmap fonts, while other applications can
+
+### WIP
