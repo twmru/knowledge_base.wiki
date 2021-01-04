@@ -1,6 +1,6 @@
 # Wayland vs X11
 
-This article aims to be a description of prons and cons of Wayland and X11 protocols from _tiling window manager user perspective_.
+This article aims to be a description of pros and cons of Wayland and X11 protocols from _tiling window manager user perspective_.
 This article won't show any deep technical details (or at least won't try to) about both protocol sets, but it will try give you
 some information about how to use them, how to overcome common difficulties and which one to chose for yourself
 
