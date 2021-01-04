@@ -59,11 +59,13 @@ In Linux AMD64, graphics rendering stays [almost equal](https://www.phoronix.com
 
 ### Screen tearing
 
-In X, vsync is acheived through external programs called __compositors__, there are only
+In X, vertical synchronization is acheived through external programs called __compositors__. There are only two popular compositors for X: `compton` and it's modern fork `picom`. However [they still have](https://github.com/yshui/picom/issues?q=tearing+is%3Aopen) issues with screen tearing which means that screen tearing is still possible in X.
+
+Wayland has different approach to this problem, where compositor and window manager are not separated like in X, but are a single program. This approach lets Wayland work **without tearing** even in Xwayland or on 4k displays
 
 ### Font rendering
 
-Font rendering is known to work better in wayland, but some compositors (`sway` for example) don't support rendering of bitmap fonts. This means that window decorations and swaybar can't have bitmap fonts, while other applications can
+Font rendering is known to work better in wayland, but some window managers (`sway` for example) don't support rendering of bitmap fonts. This means that window decorations and swaybar can't have bitmap fonts, while other applications can
 
 ### Network transparency
 
