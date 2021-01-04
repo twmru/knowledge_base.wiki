@@ -39,10 +39,11 @@ Wayland has a compatability layer for X-only applications called Xwayland, which
 ### GUI Toolkits compatability
 
 | GUI Toolkit       | Wayland             | X         |
-|:------------------|---------------------|-----------|
+|:------------------|---------------------|----------:|
 | Chromium/Electron | ozone/dev           | Supported |
 | Clutter           | Supported           | Supported |
 | EFL               | Supported           | Supported |
+| Firefox/Gecko     | Supported           | Supported |
 | GLEW              | Supported           | Supported |
 | GLFW              | Supported           | Supported |
 | GTK 2             | Xwayland            | Supported |
@@ -56,8 +57,56 @@ Wayland has a compatability layer for X-only applications called Xwayland, which
 
 In Linux AMD64, graphics rendering stays [almost equal](https://www.phoronix.com/scan.php?page=article&item=firefox-75-wayland&num=1) for every browser and app, while idle power consumption in Wayland is [slightly lower](https://www.phoronix.com/scan.php?page=article&item=gnome-326-x11way&num=1).
 
+### Screen tearing
+
+In X, vsync is acheived through external programs called __compositors__, there are only
+
 ### Font rendering
 
 Font rendering is known to work better in wayland, but some compositors (`sway` for example) don't support rendering of bitmap fonts. This means that window decorations and swaybar can't have bitmap fonts, while other applications can
 
-### WIP
+### Network transparency
+
+X11 has some different builtin ways to use desktop remotely, for example X11 forwarding is `ssh`. Wayland has no builtin ways, but newrok transparncy can be achevied through some external tools with their protocols, considering `VNC` via [WayVNC](https://github.com/any1/wayvnc) or has it's own implementations of `RDP` protocol.
+
+Note that Wayland currently does not support servers for popular remote-desktop programs such as Team Viewer or Anydesk, but it supports clients for them
+
+### Security
+
+Wayland offers much more control on buffer and keyboard access than X.
+
+| Ability                          | Wayland             | X                 |
+|:---------------------------------|---------------------|-------------------|
+| App screen recording             | Needs priveledge    | Any app           |
+| Keylogging                       | Needs priveledge    | Any app           |
+| Overlay app                      | Any app*            | Any app           |
+| Running app under different user | [wsudo](https://github.com/twmru/scripts/blob/main/sway/wsudo)   | Any user, any app |
+| Screen recording                 | Any app*            | Any app           |
+| Window manager isolation**       | Via [Cage](https://github.com/Hjdskes/cage) | No WM isolation |
+
+> (*) only via `wlr-unstable` protocol set  
+> (**) running app in a separate childwm without access to parent wm
+
+### Screen recording
+
+Due to Wayland's security model, it has some issues with screen recording. For example, `wlr-unstable` protocol set has no proto for single app's screen recording. However, almost every one of those can be solved by running application in Xwayland
+
+| Application                      | Wayland                                                                  | X                 | Access model             |
+|:---------------------------------|--------------------------------------------------------------------------|-------------------|-------------------------:|
+| Just screen recording            | [wf-recorder](https://github.com/ammen99/wf-recorder)                    | A lot of ways     | -                        |
+| Screenshots                      | slurp + grim                                                             | A lot of ways     | -                        |
+| Zoom / Discord                   | v4l2+wf-recorder or Xwayland                                             | Native            | Records buffer directly  |
+| OBS                              | [wlrobs](https://hg.sr.ht/~scoopta/wlrobs)                               | Native            | -                        |
+| Firefox / Chromium               | [xdg-desktop-portal](https://github.com/emersion/xdg-desktop-portal-wlr) | Native            | xdg-desktop-portal proto |
+
+### Ricing
+
+Some features like `conky`, rounded corners, every window transparency are not avaliable in Wayland
+
+### WM Animations
+
+[InstantWM](https://github.com/instantOS/instantWM) in X, has analog in Wayland called [Wayfire](https://github.com/WayfireWM/wayfire)
+
+### Others
+
+In every other desktop-user aspect, Wayland in X have almost the same behaviour
