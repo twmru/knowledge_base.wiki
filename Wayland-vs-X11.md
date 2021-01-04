@@ -63,6 +63,10 @@ In X, vertical synchronization is acheived through external programs called __co
 
 Wayland has different approach to this problem, where compositor and window manager are not separated like in X, but are a single program. This approach lets Wayland work **without tearing** even in Xwayland or on 4k displays
 
+### GPU Support
+
+`wlroots` driven window managers [have no support](https://github.com/swaywm/sway/wiki#nvidia-users) for proprietary `nvidia` drivers
+
 ### Font rendering
 
 Font rendering is known to work better in wayland, but some window managers (`sway` for example) don't support rendering of bitmap fonts. This means that window decorations and swaybar can't have bitmap fonts, while other applications can
