@@ -10,7 +10,7 @@ some information about how to use them, how to overcome common difficulties and 
 
 They are both protocols for app-to-display server communication. In other words wayland and x11 are some standarts which describe the way how some graphical application can draw itself on screen, access keyboard or mouse, capture screen _etc_. You can refer to [this](https://en.wikipedia.org/wiki/Display_server) or [this](https://unix.stackexchange.com/questions/345344/difference-between-xorg-and-gnome-kde-xfce) article for more information
 
-### Why do I care?
+### Why should I care?
 
 Actually, __you shouldn't care__ about it unless you experience any issues with you current graphical setup or you want to have some breif information about how this works internally. 
 
@@ -69,11 +69,11 @@ Wayland has different approach to this problem, where compositor and window mana
 
 ### Font rendering
 
-Font rendering is known to work better in wayland, but some window managers (`sway` for example) don't support rendering of bitmap fonts. This means that window decorations and swaybar can't have bitmap fonts, while other applications can
+Font rendering is known to work better in wayland, but some window managers (`sway` for example) don't support rendering of xorg bitmap fonts. This means that window decorations and swaybar can't have xorg bitmap fonts, while other applications can. However, it is possible to convert and xorg bitmap to `otb` format
 
 ### Network transparency
 
-X11 has some different builtin ways to use desktop remotely, for example X11 forwarding is `ssh`. Wayland has no builtin ways, but newrok transparncy can be achevied through some external tools with their protocols, considering `VNC` via [WayVNC](https://github.com/any1/wayvnc) or has it's own implementations of `RDP` protocol.
+X11 has some different builtin ways to use desktop remotely, for example X11 forwarding is `ssh`. Wayland has no builtin ways, but newrok transparncy can be achevied through some external tools with their protocols, considering `VNC` via [WayVNC](https://github.com/any1/wayvnc) or has it's own implementations of `RDP` servers and clients.
 
 Note that Wayland currently does not support servers for popular remote-desktop programs such as Team Viewer or Anydesk, but it supports clients for them
 
@@ -100,14 +100,16 @@ Due to Wayland's security model, it has some issues with screen recording. For e
 | Application                      | Wayland                                                                  | X                 | Access model             |
 |:---------------------------------|--------------------------------------------------------------------------|-------------------|-------------------------:|
 | Just screen recording            | [wf-recorder](https://github.com/ammen99/wf-recorder)                    | A lot of ways     | -                        |
-| Screenshots                      | slurp + grim                                                             | A lot of ways     | -                        |
+| Screenshots                      | `slurp + grim` or flameshot                                              | A lot of ways     | -                        |
 | Zoom / Discord                   | v4l2+wf-recorder or Xwayland                                             | Native            | Records buffer directly  |
 | OBS                              | [wlrobs](https://hg.sr.ht/~scoopta/wlrobs)                               | Native            | -                        |
 | Firefox / Chromium               | [xdg-desktop-portal](https://github.com/emersion/xdg-desktop-portal-wlr) | Native            | xdg-desktop-portal proto |
 
 ### Ricing
 
-Some features like `conky`, rounded corners, every window transparency are not avaliable in Wayland
+`conky` has an analog program [nwg-wrapper](https://github.com/nwg-piotr/nwg-wrapper).
+Rounded corners are available in sway fork `sway-borders`
+Every window transparency is not avaliable in Wayland, however, Wayland supports transparent windows
 
 ### WM Animations
 
