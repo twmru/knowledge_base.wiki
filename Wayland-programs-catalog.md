@@ -1,8 +1,7 @@
-# Wayland programs and their X11 analogs
+# Wayland programs catalog
 
-## Window managers
+### Resources:
 
-| X         | Wayland      |
-|:----------|-------------:|
-| i3        | sway         |
-| bspwm     | river        |
+https://github.com/nix-community/nixpkgs-wayland
+https://arewewaylandyet.com/
+https://github.com/swaywm/wlroots/wiki/Projects-which-use-wlroots
