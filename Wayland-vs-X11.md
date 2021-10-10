@@ -8,11 +8,11 @@ some information about how to use them, how to overcome common difficulties and 
 
 ### What are Wayland and X11?
 
-They are both protocols for app-to-display server communication. In other words wayland and x11 are some standarts which describe the way how some graphical application can draw itself on screen, access keyboard or mouse, capture screen _etc_. You can refer to [this](https://en.wikipedia.org/wiki/Display_server) or [this](https://unix.stackexchange.com/questions/345344/difference-between-xorg-and-gnome-kde-xfce) article for more information
+They are both protocols for app-to-display server communication. In other words wayland and x11 are some standards which describe the way how some graphical application can draw itself on screen, access keyboard or mouse, capture screen _etc_. You can refer to [this](https://en.wikipedia.org/wiki/Display_server) or [this](https://unix.stackexchange.com/questions/345344/difference-between-xorg-and-gnome-kde-xfce) article for more information
 
 ### Why should I care?
 
-Actually, __you shouldn't care__ about it unless you experience any issues with you current graphical setup or you want to have some breif information about how this works internally. 
+Actually, __you shouldn't care__ about it unless you experience any issues with you current graphical setup or you want to have some brief information about how this works internally. 
 
 ## Description
 
@@ -24,23 +24,23 @@ X has a huge ecosystem and has a lot of different window managers, GUI toolkits 
 
 ### Wayland
 
-[Wayland](https://wayland.freedesktop.org/) is a set of protocols initially release in 2008 and it was intended to be a simpler replacement for X. It has various versions of protocols (for example [sway](https://github.com/swaywm/sway) and `GNOME` have different sceen capture protocols) and various implementations of display servers. Wayland is undergoing active development phase but it's already ready to use
+[Wayland](https://wayland.freedesktop.org/) is a set of protocols initially release in 2008 and it was intended to be a simpler replacement for X. It has various versions of protocols (for example [sway](https://github.com/swaywm/sway) and `GNOME` have different screen capture protocols) and various implementations of display servers. Wayland is undergoing active development phase but it's already ready to use
 
-## Comparsion
+## Comparison
 
-This part describes differencies that these protocols (and their server implementaions) have in a free maner.
+This part describes differences that these protocols (and their server implementations) have in a free manner.
 
-### Wayland-X Compatability
+### Wayland-X Compatibility
 
-While almost every GUI toolkit is compatible with X, X users shouldn'y worry about compatability, but it's worth to notice that X has no builtin Wayland-compatability layer. Hower you can run wayland-only apps in X running [Weston](https://unix.stackexchange.com/questions/482129/can-i-run-wayland-application-in-x) as an X client
+While almost every GUI toolkit is compatible with X, X users shouldn't worry about compatibility, but it's worth to notice that X has no builtin Wayland-compatibility layer. However you can run wayland-only apps in X running [Weston](https://unix.stackexchange.com/questions/482129/can-i-run-wayland-application-in-x) as an X client
 
-Wayland has a compatability layer for X-only applications called Xwayland, which [claims to work faster](https://wayland.freedesktop.org/faq.html#heading_toc_j_7) than running apps natively under Xorg
+Wayland has a compatibility layer for X-only applications called Xwayland, which [claims to work faster](https://wayland.freedesktop.org/faq.html#heading_toc_j_7) than running apps natively under Xorg
 
-### GUI Toolkits compatability
+### GUI Toolkits compatibility
 
 | GUI Toolkit       | Wayland             | X         |
 |:------------------|---------------------|----------:|
-| Chromium/Electron | ozone/dev           | Supported |
+| Chromium/Electron | Supported           | Supported |
 | Clutter           | Supported           | Supported |
 | EFL               | Supported           | Supported |
 | Firefox/Gecko     | Supported           | Supported |
@@ -53,13 +53,13 @@ Wayland has a compatability layer for X-only applications called Xwayland, which
 | tcl/tk            | Supported via SDL 2 | Supported |
 | winit             | Supported           | Supported |
 
-### Efficency
+### Efficiency
 
 In Linux AMD64, graphics rendering stays [almost equal](https://www.phoronix.com/scan.php?page=article&item=firefox-75-wayland&num=1) for every browser and app, while idle power consumption in Wayland is [slightly lower](https://www.phoronix.com/scan.php?page=article&item=gnome-326-x11way&num=1).
 
 ### Screen tearing
 
-In X, vertical synchronization is acheived through external programs called __compositors__. There are only two popular compositors for X: `compton` and it's modern fork `picom`. However [they still have](https://github.com/yshui/picom/issues?q=tearing+is%3Aopen) issues with screen tearing which means that screen tearing is still possible in X.
+In X, vertical synchronization is achieved through external programs called __compositors__. There are only two popular compositors for X: `compton` and it's modern fork `picom`. However [they still have](https://github.com/yshui/picom/issues?q=tearing+is%3Aopen) issues with screen tearing which means that screen tearing is still possible in X.
 
 Wayland has different approach to this problem, where compositor and window manager are not separated like in X, but are a single program. This approach lets Wayland work **without tearing** even in Xwayland or on 4k displays
 
@@ -73,7 +73,7 @@ Font rendering is known to work better in wayland, but some window managers (`sw
 
 ### Network transparency
 
-X11 has some different builtin ways to use desktop remotely, for example X11 forwarding is `ssh`. Wayland has no builtin ways, but newrok transparncy can be achevied through some external tools with their protocols, considering `VNC` via [WayVNC](https://github.com/any1/wayvnc) or has it's own implementations of `RDP` servers and clients.
+X11 has some different builtin ways to use desktop remotely (for example X11 forwarding in `ssh`). Wayland has no builtin ways, but netwrok transparency can be achieved through some external tools with their protocols, considering `VNC` via [WayVNC](https://github.com/any1/wayvnc) or has it's own implementations of `RDP` servers and clients.
 
 Note that Wayland currently does not support servers for popular remote-desktop programs such as Team Viewer or Anydesk, but it supports clients for them
 
@@ -83,19 +83,19 @@ Wayland offers much more control on buffer and keyboard access than X.
 
 | Ability                          | Wayland             | X                 |
 |:---------------------------------|---------------------|-------------------|
-| App screen recording             | Needs priveledge    | Any app           |
-| Keylogging                       | Needs priveledge    | Any app           |
+| App buffer recording             | Needs privilege     | Any app           |
+| Keylogging                       | Needs privilege     | Any app           |
 | Overlay app                      | Any app*            | Any app           |
 | Running app under different user | [wsudo](https://github.com/twmru/scripts/blob/main/sway/wsudo)   | Any user, any app |
 | Screen recording                 | Any app*            | Any app           |
 | Window manager isolation**       | Via [Cage](https://github.com/Hjdskes/cage) | No WM isolation |
 
 > (*) only via `wlr-unstable` protocol set  
-> (**) running app in a separate childwm without access to parent wm
+> (**) running app in a separate child window manager without access to parent window manager
 
 ### Screen recording
 
-Due to Wayland's security model, it has some issues with screen recording. For example, `wlr-unstable` protocol set has no proto for single app's screen recording. However, almost every one of those can be solved by running application in Xwayland
+Due to Wayland's security model, it has some issues with screen recording. For example, `wlr-unstable` protocol set has no protocol for single app's screen buffer recording. However, almost every app can be recorded by running it in Xwayland.
 
 | Application                      | Wayland                                                                  | X                 | Access model             |
 |:---------------------------------|--------------------------------------------------------------------------|-------------------|-------------------------:|
@@ -107,9 +107,9 @@ Due to Wayland's security model, it has some issues with screen recording. For e
 
 ### Ricing
 
-`conky` has an analog program [nwg-wrapper](https://github.com/nwg-piotr/nwg-wrapper).
+`conky` for X has an analog for wayland called [nwg-wrapper](https://github.com/nwg-piotr/nwg-wrapper).
 Rounded corners are available in sway fork `sway-borders`
-Every window transparency is not avaliable in Wayland, however, Wayland supports transparent windows
+Every window transparency is not available in Wayland, however, Wayland supports transparent windows
 
 ### WM Animations
 
@@ -117,4 +117,4 @@ Every window transparency is not avaliable in Wayland, however, Wayland supports
 
 ### Others
 
-In every other desktop-user aspect, Wayland in X have almost the same behaviour
+In every other desktop-user aspect, Wayland and X have almost the same behavior
