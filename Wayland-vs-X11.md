@@ -24,7 +24,7 @@ X has a huge ecosystem and has a lot of different window managers, GUI toolkits 
 
 ### Wayland
 
-[Wayland](https://wayland.freedesktop.org/) is a set of protocols initially release in 2008 and it was intended to be a simpler replacement for X. It has various versions of protocols (for example [sway](https://github.com/swaywm/sway) and `GNOME` have different screen capture protocols) and various implementations of display servers. Wayland is undergoing active development phase but it's already ready to use
+[Wayland](https://wayland.freedesktop.org/) is a set of protocols initially released in 2008 and it was intended to be a simpler replacement for X. It has various versions of protocols (for example [sway](https://github.com/swaywm/sway) and `GNOME` have different screen capture protocols) and various implementations of display servers. Wayland is undergoing active development phase but it's already ready to use.
 
 ## Comparison
 
@@ -32,9 +32,9 @@ This part describes differences that these protocols (and their server implement
 
 ### Wayland-X Compatibility
 
-While almost every GUI toolkit is compatible with X, X users shouldn't worry about compatibility, but it's worth to notice that X has no builtin Wayland-compatibility layer. However you can run wayland-only apps in X running [Weston](https://unix.stackexchange.com/questions/482129/can-i-run-wayland-application-in-x) as an X client
+While almost every GUI toolkit is compatible with X, X users shouldn't worry about compatibility, but it's worth to notice that X has no builtin Wayland-compatibility layer. However you can run wayland-only apps in X running [Weston](https://unix.stackexchange.com/questions/482129/can-i-run-wayland-application-in-x) as an X client.
 
-Wayland has a compatibility layer for X-only applications called Xwayland, which [claims to work faster](https://wayland.freedesktop.org/faq.html#heading_toc_j_7) than running apps natively under Xorg
+Wayland has a compatibility layer for X-only applications called Xwayland, which [claims to work faster](https://wayland.freedesktop.org/faq.html#heading_toc_j_7) than running apps natively under Xorg.
 
 ### GUI Toolkits compatibility
 
@@ -90,12 +90,12 @@ Wayland offers much more control on buffer and keyboard access than X.
 | Screen recording                 | Any app*            | Any app           |
 | Window manager isolation**       | Via [Cage](https://github.com/Hjdskes/cage) | No WM isolation |
 
-> (*) only via `wlr-unstable` protocol set  
+> (*) only via `wlr-unstable` protocol family  
 > (**) running app in a separate child window manager without access to parent window manager
 
 ### Screen recording
 
-Due to Wayland's security model, it has some issues with screen recording. For example, `wlr-unstable` protocol set has no protocol for single app's screen buffer recording. However, almost every app can be recorded by running it in Xwayland.
+Due to Wayland's security model, it has some issues with screen recording. For example, `wlr-unstable` protocol family has no protocol for single app's screen buffer recording. However, almost every app can be recorded by running it in Xwayland.
 
 | Application                      | Wayland                                                                  | X                 | Access model             |
 |:---------------------------------|--------------------------------------------------------------------------|-------------------|-------------------------:|
@@ -108,13 +108,13 @@ Due to Wayland's security model, it has some issues with screen recording. For e
 ### Ricing
 
 `conky` for X has an analog for wayland called [nwg-wrapper](https://github.com/nwg-piotr/nwg-wrapper).
-Rounded corners are available in sway fork `sway-borders`
-Every window transparency is not available in Wayland, however, Wayland supports transparent windows
+Rounded corners are available in sway fork `sway-borders`.
+Every window transparency is not available in popular Wayland compositors, however, Wayland supports transparent windows.
 
 ### WM Animations
 
-[InstantWM](https://github.com/instantOS/instantWM) in X, has analog in Wayland called [Wayfire](https://github.com/WayfireWM/wayfire)
+[InstantWM](https://github.com/instantOS/instantWM) in X, has analog in Wayland called [Wayfire](https://github.com/WayfireWM/wayfire).
 
 ### Others
 
-In every other desktop-user aspect, Wayland and X have almost the same behavior
+In every other desktop-user aspect, Wayland and X have almost the same behavior.
