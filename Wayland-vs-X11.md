@@ -61,15 +61,15 @@ In Linux AMD64, graphics rendering stays [almost equal](https://www.phoronix.com
 
 In X, vertical synchronization is achieved through external programs called __compositors__. There are only two popular compositors for X: `compton` and it's modern fork `picom`. However [they still have](https://github.com/yshui/picom/issues?q=tearing+is%3Aopen) issues with screen tearing which means that screen tearing is still possible in X.
 
-Wayland has different approach to this problem, where compositor and window manager are not separated like in X, but are a single program. This approach lets Wayland work **without tearing** even in Xwayland or on 4k displays
+Wayland has different approach to this problem, where compositor and window manager are not separated like in X, but are a single program. This approach lets Wayland work **without tearing** even in Xwayland or on 4k displays.
 
 ### GPU Support
 
-`wlroots` driven window managers [have no support](https://github.com/swaywm/sway/wiki#nvidia-users) for proprietary `nvidia` drivers
+`wlroots` driven window managers [have no support](https://github.com/swaywm/sway/wiki#nvidia-users) for proprietary `nvidia` drivers.
 
 ### Font rendering
 
-Font rendering is known to work better in wayland, but some window managers (`sway` for example) don't support rendering of xorg bitmap fonts. This means that window decorations and swaybar can't have xorg bitmap fonts, while other applications can. However, it is possible to convert and xorg bitmap to `otb` format
+Font rendering is known to work better in wayland, but some window managers (`sway` for example) don't support rendering of xorg bitmap fonts. This means that window decorations and swaybar can't have xorg bitmap fonts, while other applications can. However, it is possible to convert xorg bitmap format to `otb` format.
 
 ### Network transparency
 
