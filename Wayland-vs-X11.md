@@ -32,9 +32,11 @@ This part describes differences that these protocols (and their server implement
 
 ### Wayland-X Compatibility
 
-While almost every GUI toolkit is compatible with X, X users shouldn't worry about compatibility, but it's worth to notice that X has no builtin Wayland-compatibility layer. However you can run wayland-only apps in X running [Weston](https://unix.stackexchange.com/questions/482129/can-i-run-wayland-application-in-x) as an X client.
+* **Wayland in X**  
+  While almost every GUI toolkit is compatible with X, X users shouldn't worry about compatibility, but it's worth to notice that X has no builtin Wayland-compatibility layer. However you can run wayland-only apps in X running [Weston](https://unix.stackexchange.com/questions/482129/can-i-run-wayland-application-in-x) as an X client.
 
-Wayland has a compatibility layer for X-only applications called Xwayland, which [claims to work faster](https://wayland.freedesktop.org/faq.html#heading_toc_j_7) than running apps natively under Xorg.
+* **X in Wayland**  
+  Wayland has a compatibility layer for X-only applications called Xwayland, which [claims to work faster](https://wayland.freedesktop.org/faq.html#heading_toc_j_7) than running apps natively under Xorg.
 
 ### GUI Toolkits compatibility
 
@@ -107,7 +109,7 @@ Due to Wayland's security model, it has some issues with screen recording. For e
 
 ### Ricing
 
-`conky` for X has an analog for wayland called [nwg-wrapper](https://github.com/nwg-piotr/nwg-wrapper) and [eww](https://github.com/elkowar/eww). Rounded corners are available in sway fork `sway-borders`. Every window transparency is not available in `sway`, however, wms like `hyperland` support it.
+`conky` for X has an analog for wayland called [nwg-wrapper](https://github.com/nwg-piotr/nwg-wrapper) and [eww](https://github.com/elkowar/eww). Rounded corners are available in sway fork `sway-borders`. Every window transparency is not available in `sway`, however, wms like [hyprland](https://hyprland.org/) support it.
 
 ### WM Animations
 
