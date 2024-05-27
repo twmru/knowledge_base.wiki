@@ -65,17 +65,17 @@ Wayland has different approach to this problem, where compositor and window mana
 
 ### GPU Support
 
-`wlroots` driven window managers [have no support](https://github.com/swaywm/sway/wiki#nvidia-users) for proprietary `nvidia` drivers.
+`wlroots` driven window managers have [support](https://github.com/swaywm/sway/wiki#nvidia-users) for proprietary `nvidia` drivers, but only via GBM interface.
 
 ### Font rendering
 
-Font rendering is known to work better in wayland, but some window managers (`sway` for example) don't support rendering of xorg bitmap fonts. This means that window decorations and swaybar can't have xorg bitmap fonts, while other applications can. However, it is possible to convert xorg bitmap format to `otb` format.
+Font rendering is known to work better in wayland, but some window managers (`sway` for example) don't support rendering of xorg bitmap fonts. This means that window decorations and swaybar can't have xorg bitmap fonts, while other applications can. However, it is possible to convert xorg bitmap format to `otb` format, so this is not really an issue.
 
 ### Network transparency
 
-X11 has some different builtin ways to use desktop remotely (for example X11 forwarding in `ssh`). Wayland has no builtin ways, but netwrok transparency can be achieved through some external tools with their protocols, considering `VNC` via [WayVNC](https://github.com/any1/wayvnc) or has it's own implementations of `RDP` servers and clients.
+X11 has some different builtin ways to use desktop remotely (for example X11 forwarding in `ssh`). Wayland has no builtin ways, but network transparency can be achieved through some external tools with their protocols, considering `VNC` via [WayVNC](https://github.com/any1/wayvnc) or has it's own implementations of `RDP` servers and clients or even `waypipe` which is similar to ssh X11 forwarding.
 
-Note that Wayland currently does not support servers for popular remote-desktop programs such as Team Viewer or Anydesk, but it supports clients for them
+Note that Wayland currently does not support servers for popular remote-desktop programs such as Team Viewer or Anydesk, but Wayland supports clients for these tools.
 
 ### Security
 
@@ -107,13 +107,12 @@ Due to Wayland's security model, it has some issues with screen recording. For e
 
 ### Ricing
 
-`conky` for X has an analog for wayland called [nwg-wrapper](https://github.com/nwg-piotr/nwg-wrapper).
-Rounded corners are available in sway fork `sway-borders`.
-Every window transparency is not available in popular Wayland compositors, however, Wayland supports transparent windows.
+`conky` for X has an analog for wayland called [nwg-wrapper](https://github.com/nwg-piotr/nwg-wrapper) and [eww](https://github.com/elkowar/eww). Rounded corners are available in sway fork `sway-borders`. Every window transparency is not available in `sway`, however, wms like `hyperland` support it.
 
 ### WM Animations
 
 [InstantWM](https://github.com/instantOS/instantWM) in X, has analog in Wayland called [Wayfire](https://github.com/WayfireWM/wayfire).
+Another popular option is [hyprland](https://hyprland.org/).
 
 ### Others
 
