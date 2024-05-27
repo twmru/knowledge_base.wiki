@@ -8,7 +8,7 @@ some information about how to use them, how to overcome common difficulties and 
 
 ### What are Wayland and X11?
 
-They are both protocols for app-to-display server communication. In other words wayland and x11 are some standards which describe the way how some graphical application can draw itself on screen, access keyboard or mouse, capture screen _etc_. You can refer to [this](https://en.wikipedia.org/wiki/Display_server) or [this](https://unix.stackexchange.com/questions/345344/difference-between-xorg-and-gnome-kde-xfce) article for more information
+They are both protocols for app-to-display server communication. In other words wayland and x11 are strictly defined standards and interfaces which describe the way how some graphical application can draw itself on screen, access keyboard or mouse, capture screen _etc_. You can refer to [this](https://en.wikipedia.org/wiki/Display_server) or [this](https://unix.stackexchange.com/questions/345344/difference-between-xorg-and-gnome-kde-xfce) article for more information
 
 ### Why should I care?
 
